@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "vanishwatch",
+	"version": "${version}",
+	"name": "VanishWatch",
+	"description": "Client-side alerts when a player vanishes from the tab list without leaving, teleports near you, or enters your render distance.",
+	"authors": [
+		"You"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.vanishwatch.VanishWatchClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
