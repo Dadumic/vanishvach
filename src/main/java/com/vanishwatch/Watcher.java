@@ -189,16 +189,16 @@ public final class Watcher {
 		trackEntities(mc, lvl, self, cfg, yellows);
 
 		// ---- output: red first, then yellow ----
-		for (Component c : reds) mc.player.displayClientMessage(c, false);
+		for (Component c : reds) mc.player.sendSystemMessage(c);
 		int shown = 0;
 		for (Component c : yellows) {
 			if (shown++ >= MAX_YELLOW_PER_TICK) break;
-			mc.player.displayClientMessage(c, false);
+			mc.player.sendSystemMessage(c);
 		}
 		if (yellows.size() > MAX_YELLOW_PER_TICK) {
-			mc.player.displayClientMessage(Component
+			mc.player.sendSystemMessage(Component
 				.literal("[VanishWatch] ...and " + (yellows.size() - MAX_YELLOW_PER_TICK) + " more")
-				.withStyle(ChatFormatting.YELLOW), false);
+				.withStyle(ChatFormatting.YELLOW));
 		}
 	}
 
