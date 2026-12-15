@@ -12,6 +12,25 @@ It only reads data your client already has (tab list, chat, entity positions). I
 
 ---
 
+## Vanish mod support (new in 1.1.0)
+
+The [Vanish](https://modrinth.com/mod/vanish) mod (`/vanish`) hides a player completely: it removes them from the tab list, sends a fake "left the game" message and never sends their entity to other players. A client-only mod cannot tell that from a real logout, so the client alerts below **cannot** catch it. Only the server knows.
+
+So VanishWatch now also has a small **server part** that switches on by itself when Vanish is installed on the same server. Install `vanishwatch-1.1.0.jar` on the server (next to Vanish) and you get:
+
+- **RED** `X used /vanish and is now hidden.` and **GREEN** `X turned vanish off and is visible again.`
+- **YELLOW** `Vanished player X is N blocks from you.` when a vanished player gets within `nearbyDistance` blocks (same dimension).
+
+Alerts go to the names listed in `recipients` in `config/vanishwatch-server.json` on the server. **The list is empty by default, so nobody is alerted until you add your username** (restart the server after editing). Recipients do not need the mod on their client; the alerts are normal chat messages.
+
+Other options in that file: `ignoredVanishers`, `announceVanish`, `announceNearby`, `nearbyDistance` (default 64), `checkIntervalTicks`, `nearbyCooldownSeconds`, `alertRecipientsWhoCanSeeVanished`.
+
+If you only play on someone else's server and cannot install mods there, this part cannot work: the server never tells your client that a vanished player exists.
+
+The Vanish jar in `libs/` is only used to compile against. Minecraft version: the Vanish build included targets **26.4**, so set `minecraft_version`, `fabric_api_version` and the other versions in `gradle.properties` to match 26.4 (numbers at https://fabricmc.net/develop).
+
+---
+
 ## 1. Build it
 
 This project was written without being able to compile it (see "If the build fails" at the bottom), so please read that section if you get errors.
@@ -26,7 +45,7 @@ This project was written without being able to compile it (see "If the build fai
 1. Open a terminal in the `vanishwatch` folder.
 2. If you don't have `gradlew` yet, run: `gradle wrapper --gradle-version 9.5.1`
 3. Build: `./gradlew build` (Windows: `gradlew.bat build`)
-4. The mod is `build/libs/vanishwatch-1.0.0.jar`. Ignore the `-sources` jar.
+4. The mod is `build/libs/vanishwatch-1.1.0.jar`. Ignore the `-sources` jar.
 
 The versions in `gradle.properties` (Loader 0.20.1, Loom 1.19-SNAPSHOT, Fabric API 0.161.0+26.2) come from the official 26.2 example mod. If Gradle says one doesn't exist, take the current numbers from https://fabricmc.net/develop and edit that file.
 
@@ -35,14 +54,14 @@ The versions in `gradle.properties` (Loader 0.20.1, Loom 1.19-SNAPSHOT, Fabric A
 1. Create a free GitHub account and a **new repository** (private is fine).
 2. Upload the contents of this folder to it, including the hidden `.github` folder. On the repository page choose "Add file", then "Upload files", and drag everything in. If your file manager hides `.github`, turn on "show hidden files" first.
 3. Open the repository's **Actions** tab. The "Build mod jar" workflow starts by itself after the upload (or press "Run workflow").
-4. After about 2 minutes, open the finished run and download **vanishwatch-jar** from the "Artifacts" section at the bottom. It is a zip containing `vanishwatch-1.0.0.jar`; unzip it.
+4. After about 2 minutes, open the finished run and download **vanishwatch-jar** from the "Artifacts" section at the bottom. It is a zip containing `vanishwatch-1.1.0.jar`; unzip it.
 5. If the run shows a red X, open it and copy the error text. It is the same as a local compiler error (see "If the build fails" below).
 
 ## 2. Install it
 
 1. Install Fabric Loader for 26.2 (0.19.3 or newer) and Java 25.
 2. Put these in `.minecraft/mods/`:
-   - `vanishwatch-1.0.0.jar`
+   - `vanishwatch-1.1.0.jar`
    - Fabric API for 26.2
    - Sodium (or whatever else you use)
 3. Start the game with the Fabric profile.

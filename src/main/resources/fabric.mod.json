@@ -3,21 +3,27 @@
 	"id": "vanishwatch",
 	"version": "${version}",
 	"name": "VanishWatch",
-	"description": "Client-side alerts when a player vanishes from the tab list without leaving, teleports near you, or enters your render distance.",
+	"description": "Alerts when a player vanishes from the tab list without leaving, teleports near you, or enters your render distance. With the Vanish mod on the server, also alerts on /vanish and when vanished players come near.",
 	"authors": [
 		"You"
 	],
 	"license": "MIT",
-	"environment": "client",
+	"environment": "*",
 	"entrypoints": {
+		"main": [
+			"com.vanishwatch.VanishWatchServer"
+		],
 		"client": [
 			"com.vanishwatch.VanishWatchClient"
 		]
 	},
 	"depends": {
 		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.2",
+		"minecraft": ">=26.2 <27",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"vanish": "*"
 	}
 }

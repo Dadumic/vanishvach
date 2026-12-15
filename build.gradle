@@ -18,6 +18,8 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// Vanish API (compile only, jar kept in libs/; at runtime the server provides the real mod).
+	compileOnly files("libs/vanish-1.6.17+26.4-rc-1.jar")
 }
 
 processResources {
